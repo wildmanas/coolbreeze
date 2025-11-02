@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoolBreeze Hospital | Your Health, Our Priority</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --cb-blue: #0f4c75;
+            --cb-teal: #00a896;
+            --cb-light: #f4f8fb;
+        }
+
+
+        tailwind.config= {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': 'var(--cb-blue)',
+                            'accent-teal': 'var(--cb-teal)',
+                            'background-light': 'var(--cb-light)',
+                    }
+
+                    ,
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+
+
+                }
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .section-header::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--cb-teal);
+            margin: 10px auto 0;
+            border-radius: 9999px;
+        }
+
+        .hero-background {
+
+            background-image: url('https://placehold.co/1920x800/d0e5f0/0f4c75?text=Professional+Hospital+Background');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .mobile-menu {
+            transition: transform 0.3s ease-out;
+            transform: translateX(100%);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+
+<body class="font-sans text-gray-800 bg-white">
+
+
+    <header class="sticky top-0 z-50 shadow-md bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+
+            <a href="#" class="flex items-center space-x-2">
+                <span class="text-3xl font-extrabold text-primary-blue">
+                    <a href="">
+                        <img src="" alt="">
+                    </a>
+                </span>
+                <span class="text-2xl font-light text-accent-teal">Hospital</span>
+            </a>
+
+
+            <nav class="hidden lg:flex space-x-8">
+                <a href="#home"
+                    class="text-primary-blue hover:text-accent-teal font-medium transition duration-200">Home</a>
+                <a href="#services"
+                    class="text-primary-blue hover:text-accent-teal font-medium transition duration-200">Our
+                    Services</a>
+                <a href="#about"
+                    class="text-primary-blue hover:text-accent-teal font-medium transition duration-200">About Us</a>
+                <a href="#departments"
+                    class="text-primary-blue hover:text-accent-teal font-medium transition duration-200">Departments</a>
+                <a href="#contact"
+                    class="text-primary-blue hover:text-accent-teal font-medium transition duration-200">Contact</a>
+            </nav>
+
+
+            <a href="#appointment"
+                class="hidden lg:block bg-accent-teal text-white px-5 py-2 rounded-full font-semibold hover:bg-primary-blue transition duration-300 shadow-lg">
+                Book Appointment
+            </a>
+
+
+            <button id="mobile-menu-button" class="lg:hidden p-2 rounded-full text-primary-blue hover:bg-gray-100">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    < <div id="mobile-menu"
+        class="mobile-menu fixed top-0 right-0 h-full w-64 bg-primary-blue shadow-xl z-50 p-6 lg:hidden">
+        <div class="flex justify-end mb-8">
+            <button id="close-menu-button" class="text-white p-2 rounded-full hover:bg-primary-blue/80">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col space-y-4 text-white">
+            <a href="#home"
+                class="menu-link text-lg hover:text-accent-teal transition duration-200 border-b border-white/10 pb-2">Home</a>
+            <a href="#services"
+                class="menu-link text-lg hover:text-accent-teal transition duration-200 border-b border-white/10 pb-2">Our
+                Services</a>
+            <a href="#about"
+                class="menu-link text-lg hover:text-accent-teal transition duration-200 border-b border-white/10 pb-2">About
+                Us</a>
+            <a href="#departments"
+                class="menu-link text-lg hover:text-accent-teal transition duration-200 border-b border-white/10 pb-2">Departments</a>
+            <a href="#contact"
+                class="menu-link text-lg hover:text-accent-teal transition duration-200 border-b border-white/10 pb-2">Contact</a>
+            <a href="#appointment"
+                class="mt-4 text-center bg-accent-teal text-white px-5 py-2 rounded-full font-semibold hover:bg-white hover:text-primary-blue transition duration-300 shadow-lg">
+                Book Appointment
+            </a>
+        </nav>
+        </div>
+        <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden transition-opacity duration-300">
+        </div>
+
+
+        <section id="home" class="hero-background h-[70vh] md:h-[85vh] flex items-center">
+            <div class="absolute inset-0 bg-primary-blue opacity-80"></div>
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 z-10 text-white">
+                <div class="max-w-4xl">
+                    <p class="text-accent-teal text-xl font-semibold mb-3">Compassionate Care, Advanced Medicine</p>
+                    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold leading-tight mb-6">
+                        CoolBreeze Hospital: <br class="hidden md:inline"> Your Trusted Partner in Health.
+                    </h1>
+                    <p class="text-lg mb-8 opacity-90">
+                        Committed to providing world-class healthcare with a personalized touch. Our dedicated team is
+                        here for you, 24/7.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#appointment"
+                            class="bg-accent-teal text-white text-lg px-8 py-3 rounded-full font-semibold hover:bg-primary-blue/90 transition duration-300 shadow-xl border-2 border-accent-teal">
+                            Get Started
+                        </a>
+                        <a href="#services"
+                            class="bg-transparent text-white text-lg px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primary-blue transition duration-300 border-2 border-white">
+                            See Services
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="services" class="py-16 md:py-24 bg-background-light">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-header text-4xl font-bold text-center mb-4 text-primary-blue">Our Specialized
+                    Services</h2>
+                <p class="text-center text-xl text-gray-600 mb-12 max-w-3xl mx-auto">Providing a full spectrum of
+                    healthcare services with excellence and compassion.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+
+                    <div
+                        class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                        <div class="text-accent-teal mb-4">
+                            <i data-lucide="heart-pulse" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-primary-blue">Emergency Care (24/7)</h3>
+                        <p class="text-gray-600">Immediate, critical care services available around the clock for all
+                            medical emergencies.</p>
+                    </div>
+
+
+                    <div
+                        class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                        <div class="text-accent-teal mb-4">
+                            <i data-lucide="stethoscope" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-primary-blue">General Practice</h3>
+                        <p class="text-gray-600">Comprehensive primary care, routine check-ups, and preventative health
+                            guidance.</p>
+                    </div>
+
+
+                    <div
+                        class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                        <div class="text-accent-teal mb-4">
+                            <i data-lucide="baby" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-primary-blue">Pediatrics & Maternity</h3>
+                        <p class="text-gray-600">Specialized care for children, from newborns to adolescents, including
+                            full maternity services.</p>
+                    </div>
+
+
+                    <div
+                        class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]">
+                        <div class="text-accent-teal mb-4">
+                            <i data-lucide="syringe" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-primary-blue">Advanced Diagnostics</h3>
+                        <p class="text-gray-600">Cutting-edge lab tests, MRI, CT scans, and X-ray services for accurate
+                            diagnosis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="about" class="py-16 md:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+                    <div>
+                        <p class="text-lg font-semibold text-accent-teal uppercase tracking-wider mb-2">Our Mission</p>
+                        <h2 class="text-4xl font-bold mb-6 text-primary-blue">Why Choose CoolBreeze Hospital?</h2>
+
+                        <p class="text-gray-700 mb-8 text-lg">
+                            At CoolBreeze Hospital, we blend the warmth of compassionate care with the precision of
+                            modern medicine. Our approach is patient-centric, ensuring every individual receives a
+                            tailored treatment plan designed for the best possible outcome.
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-accent-teal flex-shrink-0 mt-1"></i>
+                                <p class="text-gray-700 font-medium">Certified and Experienced Medical Professionals.
+                                </p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-accent-teal flex-shrink-0 mt-1"></i>
+                                <p class="text-gray-700 font-medium">State-of-the-Art Facilities and Equipment.</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-accent-teal flex-shrink-0 mt-1"></i>
+                                <p class="text-gray-700 font-medium">Holistic and Personalized Treatment Plans.</p>
+                            </div>
+                        </div>
+
+                        <a href="#departments"
+                            class="mt-8 inline-block bg-primary-blue text-white px-8 py-3 rounded-full font-semibold hover:bg-accent-teal transition duration-300 shadow-xl">
+                            Explore Our Team
+                        </a>
+                    </div>
+
+                    <div class="rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://placehold.co/800x600/0f4c75/ffffff?text=Modern+Hospital+Interior"
+                            alt="CoolBreeze Hospital interior view"
+                            class="w-full h-auto object-cover transition duration-500 hover:opacity-90">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="departments" class="py-16 md:py-24 bg-background-light">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="section-header text-4xl font-bold text-center mb-4 text-primary-blue">Our Medical Departments
+                </h2>
+                <p class="text-center text-xl text-gray-600 mb-12 max-w-3xl mx-auto">Specialized centers dedicated to
+                    excellence in every field of medicine.</p>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+
+
+                    <div
+                        class="flex flex-col items-center p-4 bg-white rounded-lg shadow-md hover:bg-primary-blue/10 transition duration-200">
+                        <i data-lucide="brain-circuit" class="w-10 h-10 text-accent-teal mb-3"></i>
+                        <p class="text-sm font-semibold text-center">Neurology</p>
+                    </div>
+
+                    <div
+                        class="flex flex-col items-center p-4 bg-white rounded-lg shadow-md hover:bg-primary-blue/10 transition duration-200">
+                        <i data-lucide="bone" class="w-10 h-10 text-accent-teal mb-3"></i>
+                        <p class="text-sm font-semibold text-center">Orthopedics</p>
+                    </div>
+
+                    <div
+                        class="flex flex-col items-center p-4 bg-white rounded-lg shadow-md hover:bg-primary-blue/10 transition duration-200">
+                        <i data-lucide="tooth" class="w-10 h-10 text-accent-teal mb-3"></i>
+                        <p class="text-sm font-semibold text-center">Dental Care</p>
+                    </div>
+
+                    <div
+                        class="flex flex-col items-center p-4 bg-white rounded-lg shadow-md hover:bg-primary-blue/10 transition duration-200">
+                        <i data-lucide="eye" class="w-10 h-10 text-accent-teal mb-3"></i>
+                        <p class="text-sm font-semibold text-center">Ophthalmology</p>
+                    </div>
+
+                    <div
+                        class="flex flex-col items-center p-4 bg-white rounded-lg shadow-md hover:bg-primary-blue/10 transition duration-200">
+                        <i data-lucide="dna" class="w-10 h-10 text-accent-teal mb-3"></i>
+                        <p class="text-sm font-semibold text-center">Oncology</p>
+                    </div>
+
+                    <div
+                        class="flex flex-col items-center p-4 bg-white rounded-lg shadow-md hover:bg-primary-blue/10 transition duration-200">
+                        <i data-lucide="test-tube-2" class="w-10 h-10 text-accent-teal mb-3"></i>
+                        <p class="text-sm font-semibold text-center">Lab Services</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="appointment" class="py-16 md:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto bg-primary-blue rounded-2xl shadow-2xl p-8 md:p-12 text-white">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">Ready to Schedule Your Visit?</h2>
+                    <p class="text-center text-xl text-white/90 mb-10">Use the form below or call us directly to book an
+                        appointment with our specialists.</p>
+
+                    <form id="appointment-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium mb-2 text-white/80">Full Name</label>
+                            <input type="text" id="name" name="name" required
+                                class="w-full px-4 py-3 rounded-lg border-2 border-primary-blue/50 bg-white text-gray-800 focus:ring-accent-teal focus:border-accent-teal transition duration-200 shadow-md">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium mb-2 text-white/80">Email
+                                Address</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-4 py-3 rounded-lg border-2 border-primary-blue/50 bg-white text-gray-800 focus:ring-accent-teal focus:border-accent-teal transition duration-200 shadow-md">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="department" class="block text-sm font-medium mb-2 text-white/80">Select
+                                Department</label>
+                            <select id="department" name="department" required
+                                class="w-full px-4 py-3 rounded-lg border-2 border-primary-blue/50 bg-white text-gray-800 focus:ring-accent-teal focus:border-accent-teal transition duration-200 shadow-md appearance-none">
+                                <option value="">-- Choose a Department --</option>
+                                <option value="General Practice">General Practice</option>
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="Neurology">Neurology</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="message" class="block text-sm font-medium mb-2 text-white/80">Brief Description
+                                of Need</label>
+                            <textarea id="message" name="message" rows="4"
+                                class="w-full px-4 py-3 rounded-lg border-2 border-primary-blue/50 bg-white text-gray-800 focus:ring-accent-teal focus:border-accent-teal transition duration-200 shadow-md"></textarea>
+                        </div>
+                        <div class="md:col-span-2 text-center mt-4">
+                            <button type="submit"
+                                class="w-full md:w-auto bg-accent-teal text-white text-lg px-12 py-3 rounded-full font-bold hover:bg-white hover:text-primary-blue transition duration-300 shadow-2xl transform hover:scale-105">
+                                Submit Request
+                            </button>
+                        </div>
+                        <div id="form-message" class="md:col-span-2 text-center mt-4 text-white font-semibold hidden">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+
+        <footer id="contact" class="bg-primary-blue text-white py-12 md:py-16">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
+
+
+                <div>
+                    <a href="#" class="flex items-center space-x-2 mb-4">
+                        <span class="text-3xl font-extrabold text-white">CoolBreeze</span>
+                        <span class="text-2xl font-light text-accent-teal">Hospital</span>
+                    </a>
+                    <p class="text-white/80 text-sm">Providing exceptional care and comfort since 1995. Your health is
+                        our utmost priority.</p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="text-white hover:text-accent-teal transition duration-200"><i
+                                data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-white hover:text-accent-teal transition duration-200"><i
+                                data-lucide="twitter" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-white hover:text-accent-teal transition duration-200"><i
+                                data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+
+                <div>
+                    <h4 class="text-xl font-bold mb-5 text-accent-teal">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="text-white/80 hover:text-accent-teal transition duration-200">About
+                                Us</a></li>
+                        <li><a href="#services" class="text-white/80 hover:text-accent-teal transition duration-200">Our
+                                Services</a></li>
+                        <li><a href="#departments"
+                                class="text-white/80 hover:text-accent-teal transition duration-200">Departments</a>
+                        </li>
+                        <li><a href="#appointment"
+                                class="text-white/80 hover:text-accent-teal transition duration-200">Book Online</a>
+                        </li>
+                    </ul>
+                </div>
+
+
+                <div>
+                    <h4 class="text-xl font-bold mb-5 text-accent-teal">Top Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-white/80 hover:text-accent-teal transition duration-200">24/7
+                                Emergency</a></li>
+                        <li><a href="#"
+                                class="text-white/80 hover:text-accent-teal transition duration-200">Cardiology</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-accent-teal transition duration-200">General
+                                Surgery</a></li>
+                        <li><a href="#" class="text-white/80 hover:text-accent-teal transition duration-200">Maternity
+                                Care</a></li>
+                    </ul>
+                </div>
+
+
+                <div>
+                    <h4 class="text-xl font-bold mb-5 text-accent-teal">Contact Us</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start space-x-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 flex-shrink-0 mt-1"></i>
+                            <span class="text-white/80">123 Health Ave, CoolBreeze City, CA 90210</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i data-lucide="phone" class="w-5 h-5 flex-shrink-0"></i>
+                            <span class="text-white/80">(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i data-lucide="mail" class="w-5 h-5 flex-shrink-0"></i>
+                            <span class="text-white/80">info@coolbreezehospital.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+
+            <div class="border-t border-white/10 mt-10 pt-6 text-center">
+                <p class="text-sm text-white/60">&copy; 2025 CoolBreeze Hospital. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script>
+
+            lucide.createIcons();
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const closeMenuButton = document.getElementById('close-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('overlay');
+            const menuLinks = document.querySelectorAll('.menu-link');
+
+            function toggleMobileMenu() {
+                mobileMenu.classList.toggle('open');
+                overlay.classList.toggle('hidden');
+            }
+
+            mobileMenuButton.addEventListener('click', toggleMobileMenu);
+            closeMenuButton.addEventListener('click', toggleMobileMenu);
+            overlay.addEventListener('click', toggleMobileMenu);
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (mobileMenu.classList.contains('open')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+
+
+            const appointmentForm = document.getElementById('appointment-form');
+            const formMessage = document.getElementById('form-message');
+
+            appointmentForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+                const name = document.getElementById('name').value;
+                const department = document.getElementById('department').value;
+
+                if (name && department) {
+                    formMessage.textContent = `Thank you, ${name}! Your request for the ${department} department has been successfully submitted. We will contact you soon.`;
+                    formMessage.classList.remove('hidden');
+                    formMessage.classList.add('bg-accent-teal/80', 'p-3', 'rounded-lg');
+
+                    setTimeout(() => {
+                        appointmentForm.reset();
+                        formMessage.classList.add('hidden');
+                        formMessage.classList.remove('bg-accent-teal/80', 'p-3', 'rounded-lg');
+                    }, 5000);
+
+                } else {
+
+                    formMessage.textContent = 'Please fill in all required fields (Name and Department).';
+                    formMessage.classList.remove('hidden');
+                    formMessage.classList.add('bg-red-600/80', 'p-3', 'rounded-lg');
+
+                    setTimeout(() => {
+                        formMessage.classList.add('hidden');
+                        formMessage.classList.remove('bg-red-600/80', 'p-3', 'rounded-lg');
+                    }, 3000);
+                }
+            });
+        </script>
+</body>
+
+</html>
